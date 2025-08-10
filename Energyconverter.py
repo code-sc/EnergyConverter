@@ -6,27 +6,54 @@ C = 299792458  # Speed of light in m/s
 
 
 def update_fields(event=None):
-    try:
-        if wavelength_var.get():
+    # Use the input field which currently has focus
+    if event and event.widget:
+        if event.widget == wavelength_entry:
             wl = float(wavelength_var.get())
             freq = C / (wl)  # nm to m
             wn = 1e7 / wl  # nm to cm^-1
             frequency_var.set(f"{freq:.4f}")
             wavenumber_var.set(f"{wn:.4f}")
-        elif frequency_var.get():
+        elif event.widget == frequency_entry:
             freq = float(frequency_var.get())
             wl = C / freq
             wn = (freq * 1e7) / C  # Hz to cm^-1
             wavelength_var.set(f"{wl:.4f}")
             wavenumber_var.set(f"{wn:.4f}")
-        elif wavenumber_var.get():
+        elif event.widget == wavenumber_entry:
             wn = float(wavenumber_var.get())
             wl = 1e7 / wn  # cm^-1 to nm
             freq = wn * C * 1e-7  # cm^-1 to Hz
             wavelength_var.set(f"{wl:.4f}")
             frequency_var.set(f"{freq:.4f}")
-    except ValueError:
-        pass
+    else:
+        try:
+            if wavelength_var.get():
+                wl = float(wavelength_var.get())
+                freq = C / (wl)  # nm to m
+                wn = 1e7 / wl  # nm to cm^-1
+                frequency_var.set(f"{freq:.4f}")
+                wavenumber_var.set(f"{wn:.4f}")
+            elif frequency_var.get():
+                freq = float(frequency_var.get())
+                wl = C / freq
+                wn = (freq * 1e7) / C  # Hz to cm^-1
+                wavelength_var.set(f"{wl:.4f}")
+                wavenumber_var.set(f"{wn:.4f}")
+            elif wavenumber_var.get():
+                wn = float(wavenumber_var.get())
+                wl = 1e7 / wn  # cm^-1 to nm
+                freq = wn * C * 1e-7  # cm^-1 to Hz
+                wavelength_var.set(f"{wl:.4f}")
+                frequency_var.set(f"{freq:.4f}")
+        except ValueError:
+            pass
+
+
+def clear_fields():
+    wavelength_var.set("")
+    frequency_var.set("")
+    wavenumber_var.set("")
 
 
 root = tk.Tk()
@@ -76,6 +103,10 @@ wavenumber_entry.bind("<Return>", update_fields)
 
 # Convert Button
 convert_btn = ttk.Button(mainframe, text="Convert", command=update_fields)
-convert_btn.grid(row=3, column=0, columnspan=2, pady=14)
+convert_btn.grid(row=3, column=0, pady=14, sticky="EW")
+
+# Clear All Button
+clear_btn = ttk.Button(mainframe, text="Clear All", command=clear_fields)
+clear_btn.grid(row=3, column=1, pady=14, sticky="EW")
 
 root.mainloop()
