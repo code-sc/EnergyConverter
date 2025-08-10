@@ -16,13 +16,13 @@ def update_fields(event=None):
         elif event.widget == frequency_entry:
             freq = float(frequency_var.get())
             wl = C / freq
-            wn = (freq * 1e7) / C  # Hz to cm^-1
+            wn = (freq * 1e7) / C  # GHz to cm^-1
             wavelength_var.set(f"{wl:.4f}")
             wavenumber_var.set(f"{wn:.4f}")
         elif event.widget == wavenumber_entry:
             wn = float(wavenumber_var.get())
             wl = 1e7 / wn  # cm^-1 to nm
-            freq = wn * C * 1e-7  # cm^-1 to Hz
+            freq = wn * C * 1e-7  # cm^-1 to GHz
             wavelength_var.set(f"{wl:.4f}")
             frequency_var.set(f"{freq:.4f}")
     else:
@@ -36,13 +36,13 @@ def update_fields(event=None):
             elif frequency_var.get():
                 freq = float(frequency_var.get())
                 wl = C / freq
-                wn = (freq * 1e7) / C  # Hz to cm^-1
+                wn = (freq * 1e7) / C  # GHz to cm^-1
                 wavelength_var.set(f"{wl:.4f}")
                 wavenumber_var.set(f"{wn:.4f}")
             elif wavenumber_var.get():
                 wn = float(wavenumber_var.get())
                 wl = 1e7 / wn  # cm^-1 to nm
-                freq = wn * C * 1e-7  # cm^-1 to Hz
+                freq = wn * C * 1e-7  # cm^-1 to GHz
                 wavelength_var.set(f"{wl:.4f}")
                 frequency_var.set(f"{freq:.4f}")
         except ValueError:
