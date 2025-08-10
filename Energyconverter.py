@@ -1,5 +1,4 @@
-import tkinter as tk
-from tkinter import ttk
+import customtkinter as ctk
 
 # Constants
 C = 299792458  # Speed of light in m/s
@@ -56,57 +55,59 @@ def clear_fields():
     wavenumber_var.set("")
 
 
-root = tk.Tk()
+ctk.set_appearance_mode("dark")
+ctk.set_default_color_theme("dark-blue")
+
+root = ctk.CTk()
 root.title("Energy Unit Converter")
+root.geometry("400x250")
 
-# Set a good theme
-style = ttk.Style(root)
-style.theme_use("clam")
-root.configure(bg="#23272e")
-style.configure("TFrame", background="#23272e")
-style.configure(
-    "TLabel", background="#23272e", foreground="#e1e1e6", font=("Segoe UI", 11)
-)
-style.configure(
-    "TEntry", fieldbackground="#2c313c", foreground="#e1e1e6", font=("Segoe UI", 11)
-)
-style.configure(
-    "TButton", background="#3b4252", foreground="#e1e1e6", font=("Segoe UI", 11, "bold")
-)
+mainframe = ctk.CTkFrame(root, corner_radius=12)
+mainframe.pack(padx=24, pady=24, fill="both", expand=True)
 
-mainframe = ttk.Frame(root, padding="16")
-mainframe.grid(row=0, column=0, sticky="NSEW")
-
-wavelength_var = tk.StringVar()
-frequency_var = tk.StringVar()
-wavenumber_var = tk.StringVar()
+wavelength_var = ctk.StringVar()
+frequency_var = ctk.StringVar()
+wavenumber_var = ctk.StringVar()
 
 # Wavelength
-ttk.Label(mainframe, text="Wavelength (nm):").grid(row=0, column=0, sticky="E", pady=6)
-wavelength_entry = ttk.Entry(mainframe, textvariable=wavelength_var, width=22)
-wavelength_entry.grid(row=0, column=1, pady=6)
-wavelength_entry.bind("<Return>", update_fields)
+wavelength_label = ctk.CTkLabel(
+    mainframe, text="Wavelength (nm):", font=("Segoe UI", 14)
+)
+wavelength_label.grid(row=0, column=0, sticky="e", pady=8, padx=8)
+wavelength_entry = ctk.CTkEntry(
+    mainframe, textvariable=wavelength_var, width=180, font=("Segoe UI", 14)
+)
+wavelength_entry.grid(row=0, column=1, pady=8, padx=8)
+wavelength_entry.bind("<Return>", lambda e: update_fields())
 
 # Frequency
-ttk.Label(mainframe, text="Frequency (GHz):").grid(row=1, column=0, sticky="E", pady=6)
-frequency_entry = ttk.Entry(mainframe, textvariable=frequency_var, width=22)
-frequency_entry.grid(row=1, column=1, pady=6)
-frequency_entry.bind("<Return>", update_fields)
+frequency_label = ctk.CTkLabel(
+    mainframe, text="Frequency (GHz):", font=("Segoe UI", 14)
+)
+frequency_label.grid(row=1, column=0, sticky="e", pady=8, padx=8)
+frequency_entry = ctk.CTkEntry(
+    mainframe, textvariable=frequency_var, width=180, font=("Segoe UI", 14)
+)
+frequency_entry.grid(row=1, column=1, pady=8, padx=8)
+frequency_entry.bind("<Return>", lambda e: update_fields())
 
 # Wavenumber
-ttk.Label(mainframe, text="Wavenumber (cm⁻¹):").grid(
-    row=2, column=0, sticky="E", pady=6
+wavenumber_label = ctk.CTkLabel(
+    mainframe, text="Wavenumber (cm⁻¹):", font=("Segoe UI", 14)
 )
-wavenumber_entry = ttk.Entry(mainframe, textvariable=wavenumber_var, width=22)
-wavenumber_entry.grid(row=2, column=1, pady=6)
-wavenumber_entry.bind("<Return>", update_fields)
+wavenumber_label.grid(row=2, column=0, sticky="e", pady=8, padx=8)
+wavenumber_entry = ctk.CTkEntry(
+    mainframe, textvariable=wavenumber_var, width=180, font=("Segoe UI", 14)
+)
+wavenumber_entry.grid(row=2, column=1, pady=8, padx=8)
+wavenumber_entry.bind("<Return>", lambda e: update_fields())
 
 # Convert Button
-convert_btn = ttk.Button(mainframe, text="Convert", command=update_fields)
-convert_btn.grid(row=3, column=0, pady=14, sticky="EW")
+convert_btn = ctk.CTkButton(mainframe, text="Convert", command=update_fields, width=120)
+convert_btn.grid(row=3, column=0, pady=16, padx=8, sticky="ew")
 
 # Clear All Button
-clear_btn = ttk.Button(mainframe, text="Clear All", command=clear_fields)
-clear_btn.grid(row=3, column=1, pady=14, sticky="EW")
+clear_btn = ctk.CTkButton(mainframe, text="Clear All", command=clear_fields, width=120)
+clear_btn.grid(row=3, column=1, pady=16, padx=8, sticky="ew")
 
 root.mainloop()
